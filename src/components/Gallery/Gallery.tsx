@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gallery from '../../data/gallery';
 import './Gallery.css';
 
@@ -31,21 +31,23 @@ function Gallery() {
 
   const isLightboxOpen = selectedIndex !== null;
 
-  const closeLightbox = () => setSelectedIndex(null);
+  const closeLightbox = useCallback(() => {
+    setSelectedIndex(null);
+  }, []);
 
-  const showPrevious = () => {
+  const showPrevious = useCallback(() => {
     setSelectedIndex((current) =>
       current === null
         ? null
         : (current - 1 + filteredGallery.length) % filteredGallery.length,
     );
-  };
+  }, [filteredGallery.length]);
 
-  const showNext = () => {
+  const showNext = useCallback(() => {
     setSelectedIndex((current) =>
       current === null ? null : (current + 1) % filteredGallery.length,
     );
-  };
+  }, [filteredGallery.length]);
 
   // Manage focus, keyboard navigation, and background scrolling.
   useEffect(() => {
@@ -108,7 +110,7 @@ function Gallery() {
       openerRef.current?.focus();
       openerRef.current = null;
     };
-  }, [isLightboxOpen, filteredGallery.length]);
+  }, [isLightboxOpen, closeLightbox, showNext, showPrevious]);
 
   return (
     <section className="gallery-section" id="gallery">
@@ -127,19 +129,30 @@ function Gallery() {
       </div>
 
       <div className="gallery-filters" aria-label="Filter photographs">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            className={`gallery-filter ${
-              activeFilter === filter ? 'active' : ''
-            }`}
-            onClick={() => setActiveFilter(filter)}
-            aria-pressed={activeFilter === filter}
-          >
-            {filter}
-          </button>
-        ))}
+        {filters.map((filter) => {
+          const count =
+            filter === 'All'
+              ? gallery.length
+              : gallery.filter((item) =>
+                  item.category.toLowerCase().includes(filter.toLowerCase()),
+                ).length;
+
+          return (
+            <button
+              key={filter}
+              type="button"
+              className={`gallery-filter ${
+                activeFilter === filter ? 'active' : ''
+              }`}
+              onClick={() => setActiveFilter(filter)}
+              aria-pressed={activeFilter === filter}
+              aria-label={`${filter}, ${count} photographs`}
+            >
+              {filter}
+              <span className="gallery-filter-count">{count}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="gallery-grid">
