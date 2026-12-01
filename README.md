@@ -1,107 +1,95 @@
-# Modern Portfolio Website
+# Through My Lens
 
-A high-performance, interactive personal portfolio website built with **React 19**, **Vite**, and **TypeScript**. Featuring a sleek "Glassmorphism" design, an enhanced terminal emulator, and detailed project case studies.
+**The world, as I see it.**
 
-## 🚀 Live Demo
+A personal photography portfolio by **Christian Arvie Benito**, showcasing photographs of places, people, nature, architecture, and everyday moments.
 
-[Link to your live site here]
+**Live Website:** https://portfolio.arvieguadiz.workers.dev/
 
-## ✨ Features
+## Overview
 
-- **Glassmorphism UI**: Modern aesthetic with blurred backgrounds and neon accents using MUI v7.
-- **Interactive Terminal**: A refactored, hook-based terminal with a mock hierarchical file system and dynamic theming.
-- **Detailed Case Studies**: Dedicated project pages exploring technical challenges, architecture, and tech stacks.
-- **Visual Skills Grid**: Interactive proficiency visualization with category-based iconography.
-- **Dark/Light Mode**: Full theme support with persistent preferences.
-- **Custom Animated Cursor**: Interactive cursor with spring physics.
-- **Section-Aware Tab Titles**: Browser tab title updates automatically based on the visible section.
-- **Filterable Projects**: Browse projects by category (Frontend, Backend, Fullstack, Mobile).
-- **Contact Integration**: Fully functional contact form powered by EmailJS with **Zod** validation and **React Hook Form**.
-- **Internationalization (i18n)**: Multi-language support (English & Tagalog) with automatic language detection and a custom switcher.
-- **Privacy-Focused Analytics**: Custom analytics integration for tracking page views and engagement events without invasive cookies.
-- **Enhanced Security**: Robust security posture with Content Security Policy (CSP) and optimized HTTP headers.
-- **SEO Optimized**: Dynamic metadata and structured data using React Helmet.
-- **Responsive Design**: Fully optimized for mobile, tablet, and desktop screens.
-- **PWA Ready**: Installable as a progressive web app with offline support.
+Through My Lens is a photography portfolio designed with a clean editorial aesthetic, warm neutral colors, and elegant typography. It provides a simple way to explore a curated collection of photographs and learn about the photographer.
 
-## 🛠️ Tech Stack
+## Features
 
-- **Frontend**: React 19, TypeScript, Vite
-- **Routing**: React Router v7
-- **Styling**: Material UI (MUI) v7, Emotion, CSS-in-JS
-- **Animations**: Framer Motion
-- **State Management**: Redux Toolkit
-- **Validation**: Zod, React Hook Form
-- **Internationalization**: i18next
-- **Icons**: Lucide React, MUI Icons
-- **Deployment**: [Your Hosting Provider, e.g., Vercel, Netlify]
+- Responsive layout for desktop, tablet, and mobile
+- Editorial-inspired visual design
+- Filterable photography gallery
+- Dedicated sections for Home, Gallery, About, and Contact
+- Lazy-loaded gallery images
+- Progressive Web App (PWA) support
+- SEO metadata and sitemap
+- Accessible navigation and semantic HTML
 
-## 📦 Project Structure
+## Tech Stack
+
+- React 19
+- TypeScript
+- Vite
+- CSS3
+- Vite PWA Plugin
+
+## Project Structure
 
 ```text
 src/
-├── app/            # Redux store configuration
-├── assets/         # Images and static assets
-├── components/     # Reusable UI components
-├── data/           # Mock data for projects and testimonials
-├── features/       # Feature-specific logic (Redux slices)
-├── hooks/          # Custom React hooks (useTerminal, useThemeMode)
-├── i18n/           # Internationalization configuration and translations
-├── layouts/        # Page layout components
-├── pages/          # Page sections and Detail views
-├── theme/          # MUI theme configuration
-└── main.tsx        # Application entry point
+├── components/
+│   ├── Header/
+│   ├── Hero/
+│   ├── Gallery/
+│   ├── About/
+│   └── Footer/
+├── data/
+│   └── gallery.ts
+├── App.tsx
+├── index.css
+└── main.tsx
+
+public/
+├── robots.txt
+└── sitemap.xml
 ```
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- npm or yarn
+- Node.js
+- npm
 
 ### Installation
 
-1.  Clone the repository:
+```bash
+git clone https://github.com/arvieguadiz/2026.portfolio.git
+cd 2026.portfolio
+npm install
+```
 
-    ```bash
-    git clone https://github.com/arvieguadiz/2026.portfolio.git
-    cd 2026.portfolio
-    ```
+### Development
 
-2.  Install dependencies:
+```bash
+npm run dev
+```
 
-    ```bash
-    npm install
-    ```
-
-3.  Configure environment variables:
-    Create a `.env` file based on `.env.example` and add your EmailJS keys:
-
-    ```env
-    VITE_EMAILJS_SERVICE_ID=your_service_id
-    VITE_EMAILJS_TEMPLATE_ID=your_template_id
-    VITE_EMAILJS_PUBLIC_KEY=your_public_key
-    ```
-
-4.  Start the development server:
-    ```bash
-    npm run dev
-    ```
-
-### Building for Production
+### Production Build
 
 ```bash
 npm run build
 ```
 
-## 📄 License
+### Preview Production Build
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+npm run preview
+```
 
-## 👤 Author
+## Deployment
 
-**Arvie Benito**
+The website is deployed using Cloudflare Pages infrastructure.
 
-- GitHub: [@arvieguadiz](https://github.com/arvieguadiz)
-- LinkedIn: [Arvie Benito](https://linkedin.com/in/arviebenito)
+## Photographer
+
+**Christian Arvie Benito**
+
+- GitHub: https://github.com/arvieguadiz
+- LinkedIn: https://www.linkedin.com/in/christian-arvie-benito-378399211/
