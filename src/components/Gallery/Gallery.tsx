@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import gallery from '../../data/gallery';
 import './Gallery.css';
 
@@ -13,6 +13,7 @@ const filters = [
 
 function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const filteredGallery =
     activeFilter === 'All'
@@ -20,6 +21,40 @@ function Gallery() {
       : gallery.filter((item) =>
           item.category.toLowerCase().includes(activeFilter.toLowerCase()),
         );
+
+  const selectedPhoto = selectedIndex !== null ? gallery[selectedIndex] : null;
+
+  const closeLightbox = () => setSelectedIndex(null);
+
+  const showPrevious = () => {
+    setSelectedIndex((current) =>
+      current === null ? null : (current - 1 + gallery.length) % gallery.length,
+    );
+  };
+
+  const showNext = () => {
+    setSelectedIndex((current) =>
+      current === null ? null : (current + 1) % gallery.length,
+    );
+  };
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showPrevious();
+      if (event.key === 'ArrowRight') showNext();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedIndex]);
 
   return (
     <section className="gallery-section" id="gallery">
@@ -54,30 +89,103 @@ function Gallery() {
       </div>
 
       <div className="gallery-grid">
-        {filteredGallery.map((item) => (
-          <article
-            className={`gallery-item gallery-item-${item.size}`}
-            key={item.id}
+        {filteredGallery.map((item) => {
+          const photoIndex = gallery.findIndex((photo) => photo.id === item.id);
+
+          return (
+            <article
+              className={`gallery-item gallery-item-${item.size}`}
+              key={item.id}
+            >
+              <button
+                type="button"
+                className="gallery-image-button"
+                onClick={() => setSelectedIndex(photoIndex)}
+                aria-label={`View ${item.title}`}
+              >
+                <div className="gallery-image-wrapper">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+
+                  <span className="gallery-image-number">
+                    {String(item.id).padStart(2, '0')}
+                  </span>
+
+                  <span className="gallery-view-label">VIEW PHOTOGRAPH</span>
+                </div>
+              </button>
+
+              <div className="gallery-item-info">
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.category}</p>
+                </div>
+
+                <span className="gallery-location">{item.location}</span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {selectedPhoto && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photograph viewer"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeLightbox();
+          }}
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={closeLightbox}
+            aria-label="Close photograph viewer"
           >
-            <div className="gallery-image-wrapper">
-              <img src={item.image} alt={item.title} loading="lazy" />
+            &times;
+          </button>
 
-              <span className="gallery-image-number">
-                {String(item.id).padStart(2, '0')}
-              </span>
-            </div>
+          <button
+            type="button"
+            className="lightbox-navigation lightbox-previous"
+            onClick={showPrevious}
+            aria-label="Previous photograph"
+          >
+            &#8592;
+          </button>
 
-            <div className="gallery-item-info">
+          <div className="lightbox-content">
+            <img
+              className="lightbox-image"
+              src={selectedPhoto.image}
+              alt={selectedPhoto.title}
+            />
+
+            <div className="lightbox-caption">
               <div>
-                <h3>{item.title}</h3>
-                <p>{item.category}</p>
+                <p>{selectedPhoto.category}</p>
+                <h2>{selectedPhoto.title}</h2>
+                <span>{selectedPhoto.location}</span>
               </div>
 
-              <span className="gallery-location">{item.location}</span>
+              <span className="lightbox-counter">
+                {String(selectedIndex! + 1).padStart(2, '0')} /{' '}
+                {String(gallery.length).padStart(2, '0')}
+              </span>
             </div>
-          </article>
-        ))}
-      </div>
+          </div>
+
+          <button
+            type="button"
+            className="lightbox-navigation lightbox-next"
+            onClick={showNext}
+            aria-label="Next photograph"
+          >
+            &#8594;
+          </button>
+        </div>
+      )}
     </section>
   );
 }
