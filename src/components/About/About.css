@@ -2,52 +2,142 @@
    ABOUT / INTRODUCTION
 ======================================== */
 
-.gallery-intro {
-  padding: 130px 24px 140px;
-  text-align: center;
+.about-section {
+  padding: 140px 10% 110px;
   background: var(--color-surface);
 }
 
-.gallery-intro .section-eyebrow {
-  margin: 0 0 22px;
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 10%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   ABOUT HEADING
+======================================== */
+
+.about-heading .section-eyebrow {
+  margin: 0 0 26px;
   color: var(--color-muted);
   font-size: 11px;
   letter-spacing: 0.18em;
 }
 
-.gallery-intro h2 {
+.about-heading h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(52px, 7vw, 84px);
+  font-size: clamp(52px, 6.5vw, 82px);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 0.98;
   letter-spacing: -0.04em;
 }
 
-.gallery-intro h2 em {
+.about-heading h2 em {
   color: var(--color-accent);
   font-weight: 400;
 }
 
-.gallery-intro > p:last-child {
-  max-width: 460px;
-  margin: 28px auto 0;
+/* ========================================
+   ABOUT DESCRIPTION
+======================================== */
+
+.about-description {
+  max-width: 480px;
+  padding-top: 28px;
+}
+
+.about-description p {
+  margin: 0 0 20px;
   color: var(--color-muted);
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-description .about-intro {
+  margin-bottom: 24px;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 29px;
+  line-height: 1.35;
+}
+
+/* ========================================
+   PHOTOGRAPHY DETAILS
+======================================== */
+
+.about-details {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr 1.1fr;
+  gap: 35px;
+  max-width: 1250px;
+  margin: 105px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(37, 37, 34, 0.2);
+}
+
+.about-detail-label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+.about-detail h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ========================================
+   SIGNATURE
+======================================== */
+
+.about-signature {
+  max-width: 1250px;
+  margin: 90px auto 0;
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: italic;
+  text-align: right;
 }
 
 /* ========================================
    TABLET RESPONSIVE
 ======================================== */
 
-@media (max-width: 768px) {
-  .gallery-intro {
-    padding: 100px 24px;
+@media (max-width: 900px) {
+  .about-section {
+    padding: 110px 7% 90px;
   }
 
-  .gallery-intro > p:last-child {
-    font-size: 15px;
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-description {
+    max-width: 600px;
+    padding-top: 0;
+  }
+
+  .about-details {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+    margin-top: 75px;
+  }
+
+  .about-signature {
+    margin-top: 65px;
   }
 }
 
@@ -56,15 +146,43 @@
 ======================================== */
 
 @media (max-width: 520px) {
-  .gallery-intro {
-    padding: 85px 24px 95px;
+  .about-section {
+    padding: 85px 6% 75px;
   }
 
-  .gallery-intro .section-eyebrow {
+  .about-heading .section-eyebrow {
     font-size: 10px;
   }
 
-  .gallery-intro > p:last-child {
+  .about-heading h2 {
+    font-size: clamp(48px, 12vw, 62px);
+  }
+
+  .about-description .about-intro {
+    font-size: 26px;
+  }
+
+  .about-description p {
     font-size: 14px;
+  }
+
+  .about-details {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 55px;
+    padding-top: 28px;
+  }
+
+  .about-detail-label {
+    margin-bottom: 9px;
+  }
+
+  .about-detail h3 {
+    font-size: 24px;
+  }
+
+  .about-signature {
+    margin-top: 55px;
+    font-size: 20px;
   }
 }
