@@ -1,10 +1,90 @@
 /* ========================================
+   CONTACT SECTION
+======================================== */
+
+.contact-section {
+  padding: 125px 24px 135px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.contact-section .section-eyebrow {
+  margin: 0 0 25px;
+  color: var(--color-muted);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.contact-section h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 7vw, 84px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.contact-section h2 em {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.contact-description {
+  max-width: 470px;
+  margin: 28px auto 0;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* ========================================
+   CONTACT EMAIL
+======================================== */
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 38px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-accent);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.contact-email span {
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.contact-email:hover {
+  border-color: var(--color-text);
+  color: var(--color-accent);
+}
+
+.contact-email:hover span {
+  transform: translate(3px, -3px);
+}
+
+.contact-email:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+/* ========================================
    FOOTER
 ======================================== */
 
 .page-footer {
   min-height: 76px;
-  padding: 20px 7%;
+  padding: 24px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -12,9 +92,21 @@
   border-top: 1px solid #e7e2d9;
   background: var(--color-background);
   color: var(--color-muted);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.1em;
   line-height: 1.6;
+}
+
+.footer-brand {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.footer-credit,
+.footer-copyright {
+  text-align: center;
 }
 
 /* ========================================
@@ -22,12 +114,25 @@
 ======================================== */
 
 @media (max-width: 768px) {
+  .contact-section {
+    padding: 105px 24px 110px;
+  }
+
+  .contact-description {
+    font-size: 14px;
+  }
+
   .page-footer {
-    padding: 24px 6%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    font-size: 12px;
+    padding: 28px 6%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .footer-credit {
+    order: 3;
+    width: 100%;
+    text-align: left;
   }
 }
 
@@ -36,8 +141,51 @@
 ======================================== */
 
 @media (max-width: 520px) {
+  .contact-section {
+    padding: 85px 24px 95px;
+  }
+
+  .contact-section .section-eyebrow {
+    font-size: 10px;
+  }
+
+  .contact-section h2 {
+    font-size: clamp(46px, 11vw, 60px);
+  }
+
+  .contact-description {
+    font-size: 14px;
+  }
+
+  .contact-email {
+    gap: 8px;
+    font-size: 21px;
+  }
+
   .page-footer {
-    font-size: 11px;
-    letter-spacing: 0.06em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .footer-credit {
+    order: initial;
+  }
+
+  .footer-credit,
+  .footer-copyright {
+    text-align: left;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-email,
+  .contact-email span {
+    transition: none;
   }
 }
