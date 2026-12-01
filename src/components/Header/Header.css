@@ -3,7 +3,7 @@
 ======================================== */
 
 .site-header {
-  height: 88px;
+  min-height: 88px;
   padding: 0 7%;
   display: flex;
   align-items: center;
@@ -13,7 +13,7 @@
 
 .site-logo {
   font-family: var(--font-heading);
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -30,7 +30,8 @@
 
 .main-navigation a {
   color: var(--color-muted);
-  font-size: 11px;
+  font-size: 14px;
+  font-weight: 500;
   transition: color 0.2s ease;
 }
 
@@ -40,8 +41,8 @@
 
 .header-caption {
   color: var(--color-muted);
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
 }
 
 /* ========================================
@@ -50,7 +51,6 @@
 
 @media (max-width: 768px) {
   .site-header {
-    height: auto;
     min-height: 82px;
     padding: 18px 6%;
     flex-wrap: wrap;
@@ -58,7 +58,7 @@
   }
 
   .site-logo {
-    font-size: 25px;
+    font-size: 26px;
   }
 
   .header-caption {
@@ -70,7 +70,7 @@
   }
 
   .main-navigation a {
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 
@@ -83,5 +83,9 @@
     width: 100%;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  .main-navigation a {
+    font-size: 12px;
   }
 }

@@ -40,9 +40,9 @@
 
 .hero-eyebrow {
   margin: 0 0 30px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
 }
 
 .hero h1 {
@@ -73,8 +73,9 @@
   margin-top: 52px;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.65);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   transition: gap 0.25s ease;
 }
 
@@ -83,7 +84,7 @@
 }
 
 .hero-link-arrow {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .hero-bottom {
@@ -95,9 +96,9 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 8px;
-  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  letter-spacing: 0.13em;
 }
 
 .hero-index {
@@ -105,8 +106,8 @@
   z-index: 1;
   top: 50%;
   right: 7%;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 9px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
   letter-spacing: 0.15em;
   writing-mode: vertical-rl;
 }
@@ -153,10 +154,18 @@
   }
 
   .hero-eyebrow {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .hero-bottom {
-    font-size: 7px;
+    font-size: 9px;
+  }
+
+  .hero-index {
+    font-size: 10px;
+  }
+
+  .hero-link {
+    font-size: 11px;
   }
 }

@@ -11,8 +11,8 @@
 .gallery-intro .section-eyebrow {
   margin: 0 0 22px;
   color: var(--color-muted);
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
 }
 
 .gallery-intro h2 {
@@ -30,11 +30,11 @@
 }
 
 .gallery-intro > p:last-child {
-  max-width: 420px;
+  max-width: 460px;
   margin: 28px auto 0;
   color: var(--color-muted);
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 16px;
+  line-height: 1.85;
 }
 
 /* ========================================
@@ -44,5 +44,27 @@
 @media (max-width: 768px) {
   .gallery-intro {
     padding: 100px 24px;
+  }
+
+  .gallery-intro > p:last-child {
+    font-size: 15px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 520px) {
+  .gallery-intro {
+    padding: 85px 24px 95px;
+  }
+
+  .gallery-intro .section-eyebrow {
+    font-size: 10px;
+  }
+
+  .gallery-intro > p:last-child {
+    font-size: 14px;
   }
 }

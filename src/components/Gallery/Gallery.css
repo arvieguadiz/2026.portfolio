@@ -18,8 +18,8 @@
 .section-eyebrow {
   margin: 0 0 22px;
   color: var(--color-muted);
-  font-size: 9px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
 }
 
 .gallery-heading h2 {
@@ -37,11 +37,11 @@
 }
 
 .gallery-description {
-  max-width: 300px;
+  max-width: 340px;
   margin: 0 0 8px;
   color: var(--color-muted);
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
 /* ========================================
@@ -63,8 +63,9 @@
   background: transparent;
   color: var(--color-muted);
   font-family: var(--font-body);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   transition:
@@ -147,8 +148,8 @@
   top: 18px;
   left: 18px;
   color: #fff;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  letter-spacing: 0.13em;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
@@ -157,8 +158,9 @@
   right: 18px;
   bottom: 18px;
   color: #fff;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
   opacity: 0;
   transform: translateY(8px);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
@@ -188,21 +190,21 @@
 .gallery-item-info h3 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 500;
 }
 
 .gallery-item-info p {
   margin: 6px 0 0;
   color: var(--color-muted);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
 }
 
 .gallery-location {
   padding-top: 7px;
   color: var(--color-muted);
-  font-size: 9px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -264,32 +266,32 @@
 .lightbox-caption p {
   margin: 0 0 8px;
   color: #a18b70;
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .lightbox-caption h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 400;
 }
 
 .lightbox-caption span {
   display: inline-block;
   margin-top: 7px;
-  color: rgba(247, 245, 240, 0.55);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  color: rgba(247, 245, 240, 0.7);
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 
 .lightbox-caption .lightbox-counter {
   flex-shrink: 0;
   margin-bottom: 4px;
-  color: rgba(247, 245, 240, 0.7);
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  color: rgba(247, 245, 240, 0.75);
+  font-size: 12px;
+  letter-spacing: 0.13em;
 }
 
 .lightbox-close,
@@ -376,7 +378,7 @@
 
   .gallery-filter {
     padding: 9px 14px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .gallery-grid {
@@ -394,7 +396,7 @@
   }
 
   .gallery-item-info h3 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .gallery-location {
@@ -433,6 +435,14 @@
     padding: 85px 6% 95px;
   }
 
+  .section-eyebrow {
+    font-size: 10px;
+  }
+
+  .gallery-description {
+    font-size: 14px;
+  }
+
   .gallery-filters {
     gap: 8px;
     margin-bottom: 28px;
@@ -440,7 +450,7 @@
 
   .gallery-filter {
     padding: 9px 12px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .gallery-grid {
@@ -456,7 +466,16 @@
     justify-content: space-between;
   }
 
+  .gallery-item-info h3 {
+    font-size: 25px;
+  }
+
+  .gallery-item-info p {
+    font-size: 12px;
+  }
+
   .gallery-location {
+    font-size: 11px;
     text-align: right;
   }
 
@@ -497,15 +516,19 @@
   }
 
   .lightbox-caption h2 {
-    font-size: 25px;
+    font-size: 27px;
   }
 
   .lightbox-caption p {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .lightbox-caption span {
-    font-size: 9px;
+    font-size: 11px;
+  }
+
+  .lightbox-caption .lightbox-counter {
+    font-size: 10px;
   }
 }
 

@@ -21,6 +21,16 @@
 
   --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', Arial, sans-serif;
+
+  /* Global typography scale */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+
+  /* Responsive section spacing */
+  --section-padding: clamp(72px, 9vw, 120px);
 }
 
 * {
@@ -37,6 +47,8 @@ body {
   min-height: 100vh;
   margin: 0;
   font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
 }
 
 body,
@@ -72,6 +84,22 @@ img {
 ::selection {
   color: #f7f5f0;
   background: #a18b70;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 76px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --section-padding: 64px;
+  }
+
+  body {
+    font-size: 15px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
