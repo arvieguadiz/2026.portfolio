@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gallery from '../../data/gallery';
 import './Gallery.css';
 
@@ -15,6 +15,10 @@ function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+
   const filteredGallery =
     activeFilter === 'All'
       ? gallery
@@ -24,6 +28,8 @@ function Gallery() {
 
   const selectedPhoto =
     selectedIndex !== null ? filteredGallery[selectedIndex] : null;
+
+  const isLightboxOpen = selectedIndex !== null;
 
   const closeLightbox = () => setSelectedIndex(null);
 
@@ -41,37 +47,68 @@ function Gallery() {
     );
   };
 
+  // Manage focus, keyboard navigation, and background scrolling.
   useEffect(() => {
-    if (selectedIndex === null) return;
+    if (!isLightboxOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setSelectedIndex(null);
+        event.preventDefault();
+        closeLightbox();
+        return;
       }
 
       if (event.key === 'ArrowLeft') {
-        setSelectedIndex((current) =>
-          current === null
-            ? null
-            : (current - 1 + filteredGallery.length) % filteredGallery.length,
-        );
+        event.preventDefault();
+        showPrevious();
+        return;
       }
 
       if (event.key === 'ArrowRight') {
-        setSelectedIndex((current) =>
-          current === null ? null : (current + 1) % filteredGallery.length,
-        );
+        event.preventDefault();
+        showNext();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusableElements =
+          dialogRef.current?.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          );
+
+        if (!focusableElements?.length) {
+          event.preventDefault();
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
+
+      openerRef.current?.focus();
+      openerRef.current = null;
     };
-  }, [selectedIndex, filteredGallery.length]);
+  }, [isLightboxOpen, filteredGallery.length]);
 
   return (
     <section className="gallery-section" id="gallery">
@@ -114,7 +151,10 @@ function Gallery() {
             <button
               type="button"
               className="gallery-image-button"
-              onClick={() => setSelectedIndex(index)}
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
+                setSelectedIndex(index);
+              }}
               aria-label={`View ${item.title}`}
             >
               <div className="gallery-image-wrapper">
@@ -142,15 +182,19 @@ function Gallery() {
 
       {selectedPhoto && selectedIndex !== null && (
         <div
+          ref={dialogRef}
           className="lightbox"
           role="dialog"
           aria-modal="true"
           aria-label="Photograph viewer"
           onClick={(event) => {
-            if (event.target === event.currentTarget) closeLightbox();
+            if (event.target === event.currentTarget) {
+              closeLightbox();
+            }
           }}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             className="lightbox-close"
             onClick={closeLightbox}
