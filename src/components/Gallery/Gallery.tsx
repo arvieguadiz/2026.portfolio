@@ -22,19 +22,22 @@ function Gallery() {
           item.category.toLowerCase().includes(activeFilter.toLowerCase()),
         );
 
-  const selectedPhoto = selectedIndex !== null ? gallery[selectedIndex] : null;
+  const selectedPhoto =
+    selectedIndex !== null ? filteredGallery[selectedIndex] : null;
 
   const closeLightbox = () => setSelectedIndex(null);
 
   const showPrevious = () => {
     setSelectedIndex((current) =>
-      current === null ? null : (current - 1 + gallery.length) % gallery.length,
+      current === null
+        ? null
+        : (current - 1 + filteredGallery.length) % filteredGallery.length,
     );
   };
 
   const showNext = () => {
     setSelectedIndex((current) =>
-      current === null ? null : (current + 1) % gallery.length,
+      current === null ? null : (current + 1) % filteredGallery.length,
     );
   };
 
@@ -42,9 +45,23 @@ function Gallery() {
     if (selectedIndex === null) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowLeft') showPrevious();
-      if (event.key === 'ArrowRight') showNext();
+      if (event.key === 'Escape') {
+        setSelectedIndex(null);
+      }
+
+      if (event.key === 'ArrowLeft') {
+        setSelectedIndex((current) =>
+          current === null
+            ? null
+            : (current - 1 + filteredGallery.length) % filteredGallery.length,
+        );
+      }
+
+      if (event.key === 'ArrowRight') {
+        setSelectedIndex((current) =>
+          current === null ? null : (current + 1) % filteredGallery.length,
+        );
+      }
     };
 
     document.addEventListener('keydown', handleKeyDown);
@@ -54,7 +71,7 @@ function Gallery() {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [selectedIndex]);
+  }, [selectedIndex, filteredGallery.length]);
 
   return (
     <section className="gallery-section" id="gallery">
@@ -89,45 +106,41 @@ function Gallery() {
       </div>
 
       <div className="gallery-grid">
-        {filteredGallery.map((item) => {
-          const photoIndex = gallery.findIndex((photo) => photo.id === item.id);
-
-          return (
-            <article
-              className={`gallery-item gallery-item-${item.size}`}
-              key={item.id}
+        {filteredGallery.map((item, index) => (
+          <article
+            className={`gallery-item gallery-item-${item.size}`}
+            key={item.id}
+          >
+            <button
+              type="button"
+              className="gallery-image-button"
+              onClick={() => setSelectedIndex(index)}
+              aria-label={`View ${item.title}`}
             >
-              <button
-                type="button"
-                className="gallery-image-button"
-                onClick={() => setSelectedIndex(photoIndex)}
-                aria-label={`View ${item.title}`}
-              >
-                <div className="gallery-image-wrapper">
-                  <img src={item.image} alt={item.title} loading="lazy" />
+              <div className="gallery-image-wrapper">
+                <img src={item.image} alt={item.title} loading="lazy" />
 
-                  <span className="gallery-image-number">
-                    {String(item.id).padStart(2, '0')}
-                  </span>
+                <span className="gallery-image-number">
+                  {String(item.id).padStart(2, '0')}
+                </span>
 
-                  <span className="gallery-view-label">VIEW PHOTOGRAPH</span>
-                </div>
-              </button>
-
-              <div className="gallery-item-info">
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.category}</p>
-                </div>
-
-                <span className="gallery-location">{item.location}</span>
+                <span className="gallery-view-label">VIEW PHOTOGRAPH</span>
               </div>
-            </article>
-          );
-        })}
+            </button>
+
+            <div className="gallery-item-info">
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.category}</p>
+              </div>
+
+              <span className="gallery-location">{item.location}</span>
+            </div>
+          </article>
+        ))}
       </div>
 
-      {selectedPhoto && (
+      {selectedPhoto && selectedIndex !== null && (
         <div
           className="lightbox"
           role="dialog"
@@ -170,8 +183,8 @@ function Gallery() {
               </div>
 
               <span className="lightbox-counter">
-                {String(selectedIndex! + 1).padStart(2, '0')} /{' '}
-                {String(gallery.length).padStart(2, '0')}
+                {String(selectedIndex + 1).padStart(2, '0')} /{' '}
+                {String(filteredGallery.length).padStart(2, '0')}
               </span>
             </div>
           </div>
