@@ -3,12 +3,18 @@
 ======================================== */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   min-height: 88px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--color-background);
+  background: rgba(247, 245, 240, 0.96);
+  border-bottom: 1px solid rgba(37, 37, 34, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .site-logo {
@@ -37,6 +43,13 @@
 
 .main-navigation a:hover {
   color: var(--color-text);
+}
+
+.main-navigation a:focus-visible,
+.site-logo:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+  border-radius: 2px;
 }
 
 .header-caption {
@@ -87,5 +100,15 @@
 
   .main-navigation a {
     font-size: 12px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .main-navigation a {
+    transition: none;
   }
 }

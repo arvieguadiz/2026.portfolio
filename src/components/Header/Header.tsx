@@ -10,7 +10,7 @@ const navigation = [
 function Header() {
   return (
     <header className="site-header">
-      <a href="#home" className="site-logo">
+      <a href="#home" className="site-logo" aria-label="Through My Lens - Home">
         Through My Lens<span>.</span>
       </a>
 
