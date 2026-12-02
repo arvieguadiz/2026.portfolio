@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type SyntheticEvent,
+} from 'react';
 import gallery from '../../data/gallery';
 import './Gallery.css';
 
@@ -10,6 +16,16 @@ const filters = [
   'Travel',
   'Wildlife',
 ];
+
+const fallbackImage =
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"%3E%3Crect width="800" height="600" fill="%23e9e5dc"/%3E%3Ctext x="400" y="300" text-anchor="middle" dominant-baseline="middle" fill="%2377766f" font-family="Arial,sans-serif" font-size="20"%3EImage unavailable%3C/text%3E%3C/svg%3E';
+
+function handleImageError(event: SyntheticEvent<HTMLImageElement>) {
+  const image = event.currentTarget;
+
+  image.onerror = null;
+  image.src = fallbackImage;
+}
 
 function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -171,7 +187,13 @@ function Gallery() {
               aria-label={`View ${item.title}`}
             >
               <div className="gallery-image-wrapper">
-                <img src={item.image} alt={item.title} loading="lazy" />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  onError={handleImageError}
+                />
 
                 <span className="gallery-image-number">
                   {String(item.id).padStart(2, '0')}
@@ -230,6 +252,8 @@ function Gallery() {
               className="lightbox-image"
               src={selectedPhoto.image}
               alt={selectedPhoto.title}
+              decoding="async"
+              onError={handleImageError}
             />
 
             <div className="lightbox-caption">
