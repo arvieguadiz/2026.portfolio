@@ -293,12 +293,11 @@ function Gallery() {
 
                 {(selectedPhoto.dateTaken ||
                   selectedPhoto.camera ||
-                  selectedPhoto.lens ||
-                  selectedPhoto.settings) && (
-                  <div className="lightbox-technical">
-                    <p className="lightbox-details-label">PHOTOGRAPH DETAILS</p>
+                  selectedPhoto.lens) && (
+                  <div className="lightbox-equipment">
+                    <p className="lightbox-details-label">EQUIPMENT</p>
 
-                    <div className="lightbox-metadata">
+                    <div className="lightbox-equipment-list">
                       {selectedPhoto.dateTaken && (
                         <div className="lightbox-metadata-item">
                           <span>DATE TAKEN</span>
@@ -319,37 +318,58 @@ function Gallery() {
                           <p>{selectedPhoto.lens}</p>
                         </div>
                       )}
-
-                      {selectedPhoto.settings?.iso !== undefined && (
-                        <div className="lightbox-metadata-item">
-                          <span>ISO</span>
-                          <p>{selectedPhoto.settings.iso}</p>
-                        </div>
-                      )}
-
-                      {selectedPhoto.settings?.aperture && (
-                        <div className="lightbox-metadata-item">
-                          <span>APERTURE</span>
-                          <p>f/{selectedPhoto.settings.aperture}</p>
-                        </div>
-                      )}
-
-                      {selectedPhoto.settings?.shutterSpeed && (
-                        <div className="lightbox-metadata-item">
-                          <span>SHUTTER SPEED</span>
-                          <p>{selectedPhoto.settings.shutterSpeed}</p>
-                        </div>
-                      )}
-
-                      {selectedPhoto.settings?.focalLength && (
-                        <div className="lightbox-metadata-item">
-                          <span>FOCAL LENGTH</span>
-                          <p>{selectedPhoto.settings.focalLength}</p>
-                        </div>
-                      )}
                     </div>
                   </div>
                 )}
+
+                {selectedPhoto.settings &&
+                  Object.values(selectedPhoto.settings).some(
+                    (value) => value !== undefined,
+                  ) && (
+                    <div className="lightbox-exposure">
+                      <p className="lightbox-details-label">
+                        EXPOSURE SETTINGS
+                      </p>
+
+                      <div className="lightbox-exposure-grid">
+                        {selectedPhoto.settings.iso !== undefined && (
+                          <div className="lightbox-exposure-item">
+                            <span>ISO</span>
+                            <p>{selectedPhoto.settings.iso}</p>
+                          </div>
+                        )}
+
+                        {selectedPhoto.settings.aperture && (
+                          <div className="lightbox-exposure-item">
+                            <span>APERTURE</span>
+                            <p>
+                              {selectedPhoto.settings.aperture.startsWith('f/')
+                                ? selectedPhoto.settings.aperture
+                                : `f/${selectedPhoto.settings.aperture}`}
+                            </p>
+                          </div>
+                        )}
+
+                        {selectedPhoto.settings.shutterSpeed && (
+                          <div className="lightbox-exposure-item">
+                            <span>SHUTTER SPEED</span>
+                            <p>{selectedPhoto.settings.shutterSpeed}</p>
+                          </div>
+                        )}
+
+                        {selectedPhoto.settings.focalLength && (
+                          <div className="lightbox-exposure-item">
+                            <span>FOCAL LENGTH</span>
+                            <p>
+                              {selectedPhoto.settings.focalLength.endsWith('mm')
+                                ? selectedPhoto.settings.focalLength
+                                : `${selectedPhoto.settings.focalLength}mm`}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
               </aside>
             )}
           </div>

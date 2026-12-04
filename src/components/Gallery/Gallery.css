@@ -388,7 +388,7 @@
 }
 
 .lightbox-story {
-  margin-bottom: 42px;
+  margin-bottom: 38px;
 }
 
 .lightbox-description {
@@ -399,18 +399,25 @@
   line-height: 1.55;
 }
 
-.lightbox-technical {
-  padding-top: 30px;
+/* Equipment */
+
+.lightbox-equipment {
+  padding-top: 28px;
   border-top: 1px solid rgba(247, 245, 240, 0.18);
 }
 
-.lightbox-metadata {
+.lightbox-equipment-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 
-.lightbox-metadata-item > span {
+.lightbox-metadata-item {
+  min-width: 0;
+}
+
+.lightbox-metadata-item > span,
+.lightbox-exposure-item > span {
   display: block;
   margin: 0 0 8px;
   color: rgba(247, 245, 240, 0.5);
@@ -423,6 +430,42 @@
   color: rgba(247, 245, 240, 0.9);
   font-size: 12px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Exposure settings */
+
+.lightbox-exposure {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(247, 245, 240, 0.18);
+}
+
+.lightbox-exposure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lightbox-exposure-item {
+  min-width: 0;
+  padding: 14px 12px;
+  border: 1px solid rgba(247, 245, 240, 0.12);
+  background: rgba(247, 245, 240, 0.045);
+}
+
+.lightbox-exposure-item > span {
+  margin-bottom: 9px;
+  font-size: 8px;
+}
+
+.lightbox-exposure-item p {
+  margin: 0;
+  color: rgba(247, 245, 240, 0.95);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 /* ========================================
@@ -617,12 +660,22 @@
     font-size: 20px;
   }
 
-  .lightbox-technical {
+  .lightbox-equipment {
     padding-top: 25px;
   }
 
-  .lightbox-metadata {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .lightbox-equipment-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+
+  .lightbox-exposure {
+    margin-top: 28px;
+    padding-top: 25px;
+  }
+
+  .lightbox-exposure-grid {
+    gap: 12px;
   }
 
   .lightbox-navigation {
@@ -755,12 +808,12 @@
     font-size: 18px;
   }
 
-  .lightbox-technical {
+  .lightbox-equipment {
     padding-top: 22px;
   }
 
-  .lightbox-metadata {
-    gap: 20px 12px;
+  .lightbox-equipment-list {
+    gap: 18px 12px;
   }
 
   .lightbox-metadata-item > span {
@@ -769,6 +822,27 @@
 
   .lightbox-metadata-item p {
     font-size: 11px;
+  }
+
+  .lightbox-exposure {
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+
+  .lightbox-exposure-grid {
+    gap: 8px;
+  }
+
+  .lightbox-exposure-item {
+    padding: 12px 10px;
+  }
+
+  .lightbox-exposure-item > span {
+    font-size: 7px;
+  }
+
+  .lightbox-exposure-item p {
+    font-size: 18px;
   }
 
   .lightbox-close {
