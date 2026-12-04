@@ -46,6 +46,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 14px;
   max-width: 100%;
   margin-top: 42px;
@@ -54,6 +55,7 @@
   font-family: var(--font-heading);
   font-size: 26px;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .contact-email::after {
@@ -75,6 +77,7 @@
 }
 
 .contact-email-arrow {
+  flex-shrink: 0;
   color: var(--color-accent);
   font-family: var(--font-body);
   font-size: 17px;
@@ -94,6 +97,7 @@
 .contact-email:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 7px;
+  border-radius: 2px;
 }
 
 /* ========================================
@@ -210,16 +214,5 @@
     grid-row: auto;
     justify-self: start;
     text-align: left;
-  }
-}
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-email::after,
-  .contact-email-arrow {
-    transition: none;
   }
 }

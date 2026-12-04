@@ -56,7 +56,7 @@
   margin: 0 0 18px;
   color: var(--color-muted);
   font-size: 14px;
-  line-height: 1.95;
+  line-height: 1.9;
 }
 
 .about-description .about-intro {
@@ -83,6 +83,7 @@
 
 .about-detail {
   position: relative;
+  min-width: 0;
 }
 
 .about-detail-index {
@@ -109,6 +110,7 @@
   font-size: 25px;
   font-weight: 500;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .about-detail p {
@@ -183,6 +185,7 @@
   font-size: 30px;
   font-weight: 500;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .gear-camera p {
@@ -213,6 +216,10 @@
   color: var(--color-accent);
   font-family: var(--font-heading);
   font-size: 23px;
+}
+
+.gear-lens-info {
+  min-width: 0;
 }
 
 .gear-lens-info h4 {
@@ -276,7 +283,7 @@
   }
 
   .about-details {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 35px;
     margin-top: 80px;
   }
@@ -378,15 +385,5 @@
   .about-signature {
     margin-top: 60px;
     font-size: 21px;
-  }
-}
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .about-section * {
-    scroll-behavior: auto;
   }
 }

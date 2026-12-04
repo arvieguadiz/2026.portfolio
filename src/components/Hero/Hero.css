@@ -7,7 +7,7 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 680px;
+  min-height: 620px;
   height: calc(100vh - 88px);
   height: calc(100svh - 88px);
   max-height: 900px;
@@ -106,7 +106,8 @@
 
 .hero-link:focus-visible {
   outline: 2px solid #c6ad8e;
-  outline-offset: 8px;
+  outline-offset: 7px;
+  border-radius: 2px;
 }
 
 .hero-link-arrow {
@@ -191,7 +192,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 650px;
+    min-height: 600px;
     height: calc(100svh - 82px);
     max-height: 850px;
     padding: 0 8%;
@@ -227,7 +228,7 @@
 
 @media (max-width: 420px) {
   .hero {
-    min-height: 620px;
+    min-height: 580px;
     padding: 0 7%;
   }
 
