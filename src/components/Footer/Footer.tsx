@@ -18,8 +18,10 @@ function Footer() {
         </p>
 
         <a className="contact-email" href="mailto:arvieguadiz@gmail.com">
-          arvieguadiz@gmail.com
-          <span aria-hidden="true">↗</span>
+          <span>arvieguadiz@gmail.com</span>
+          <span className="contact-email-arrow" aria-hidden="true">
+            ↗
+          </span>
         </a>
       </section>
 
