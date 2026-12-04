@@ -9,9 +9,9 @@
 
 .about-content {
   display: grid;
-  grid-template-columns: 1fr 0.9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 10%;
+  gap: 9%;
   max-width: 1250px;
   margin: 0 auto;
 }
@@ -20,21 +20,21 @@
    ABOUT HEADING
 ======================================== */
 
-.about-heading .section-eyebrow,
 .section-eyebrow {
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   color: var(--color-muted);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
 }
 
 .about-heading h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(52px, 6.5vw, 82px);
+  font-size: clamp(58px, 6.5vw, 84px);
   font-weight: 400;
   line-height: 0.98;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
 }
 
 .about-heading h2 em,
@@ -48,23 +48,23 @@
 ======================================== */
 
 .about-description {
-  max-width: 480px;
-  padding-top: 28px;
+  max-width: 490px;
+  padding-top: 34px;
 }
 
 .about-description p {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   color: var(--color-muted);
-  font-size: 15px;
-  line-height: 1.9;
+  font-size: 14px;
+  line-height: 1.95;
 }
 
 .about-description .about-intro {
-  margin-bottom: 24px;
+  margin-bottom: 25px;
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 29px;
-  line-height: 1.35;
+  font-size: 30px;
+  line-height: 1.4;
 }
 
 /* ========================================
@@ -73,21 +73,33 @@
 
 .about-details {
   display: grid;
-  grid-template-columns: 0.8fr 1.3fr 1.1fr;
-  gap: 35px;
+  grid-template-columns: 0.85fr 1.3fr 1.1fr;
+  gap: 38px;
   max-width: 1250px;
-  margin: 105px auto 0;
-  padding-top: 32px;
+  margin: 110px auto 0;
+  padding-top: 30px;
   border-top: 1px solid rgba(37, 37, 34, 0.2);
+}
+
+.about-detail {
+  position: relative;
+}
+
+.about-detail-index {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 19px;
 }
 
 .about-detail-label {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   color: var(--color-muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
 }
 
 .about-detail h3 {
@@ -96,14 +108,14 @@
   font-family: var(--font-heading);
   font-size: 25px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .about-detail p {
-  margin: 9px 0 0;
+  margin: 10px 0 0;
   color: var(--color-muted);
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 /* ========================================
@@ -112,8 +124,8 @@
 
 .gear-section {
   max-width: 1250px;
-  margin: 115px auto 0;
-  padding-top: 55px;
+  margin: 120px auto 0;
+  padding-top: 60px;
   border-top: 1px solid rgba(37, 37, 34, 0.2);
 }
 
@@ -121,8 +133,8 @@
   display: flex;
   align-items: end;
   justify-content: space-between;
-  gap: 40px;
-  margin-bottom: 55px;
+  gap: 50px;
+  margin-bottom: 60px;
 }
 
 .gear-heading .section-eyebrow {
@@ -132,13 +144,14 @@
 .gear-heading h3 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(38px, 4.5vw, 56px);
+  font-size: clamp(42px, 4.5vw, 58px);
   font-weight: 400;
   line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
 .gear-intro {
-  max-width: 360px;
+  max-width: 350px;
   margin: 0 0 5px;
   color: var(--color-muted);
   font-size: 13px;
@@ -148,16 +161,16 @@
 .gear-number,
 .gear-count {
   color: var(--color-muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.17em;
 }
 
 .gear-camera {
   display: grid;
-  grid-template-columns: 0.8fr 2.2fr;
+  grid-template-columns: 0.85fr 2.15fr;
   gap: 30px;
-  padding: 28px 0;
+  padding: 30px 0;
   border-top: 1px solid rgba(37, 37, 34, 0.2);
   border-bottom: 1px solid rgba(37, 37, 34, 0.2);
 }
@@ -167,62 +180,63 @@
   margin: 0;
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 500;
+  line-height: 1.2;
 }
 
 .gear-camera p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--color-muted);
   font-size: 12px;
 }
 
 .gear-lenses {
-  margin-top: 38px;
+  margin-top: 42px;
 }
 
 .gear-lenses-heading {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .gear-lens {
   display: grid;
-  grid-template-columns: 0.8fr 2.2fr;
+  grid-template-columns: 0.85fr 2.15fr;
   gap: 30px;
-  padding: 25px 0;
+  padding: 28px 0;
   border-top: 1px solid rgba(37, 37, 34, 0.15);
 }
 
 .gear-lens-index {
   color: var(--color-accent);
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 23px;
 }
 
 .gear-lens-info h4 {
-  font-size: 26px;
+  font-size: 27px;
 }
 
 .gear-lens-info > span {
   display: block;
-  margin-top: 5px;
+  margin-top: 7px;
   color: var(--color-accent);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .gear-lens-info p {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--color-muted);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 .gear-note {
-  margin: 25px 0 0;
+  margin: 28px 0 0;
   color: var(--color-muted);
   font-size: 11px;
   line-height: 1.8;
@@ -234,10 +248,10 @@
 
 .about-signature {
   max-width: 1250px;
-  margin: 90px auto 0;
+  margin: 95px auto 0;
   color: var(--color-muted);
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 23px;
   font-style: italic;
   text-align: right;
 }
@@ -253,22 +267,22 @@
 
   .about-content {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 32px;
   }
 
   .about-description {
-    max-width: 600px;
+    max-width: 620px;
     padding-top: 0;
   }
 
   .about-details {
     grid-template-columns: repeat(2, 1fr);
     gap: 35px;
-    margin-top: 75px;
+    margin-top: 80px;
   }
 
   .gear-section {
-    margin-top: 85px;
+    margin-top: 90px;
   }
 
   .gear-heading {
@@ -278,7 +292,7 @@
   }
 
   .about-signature {
-    margin-top: 65px;
+    margin-top: 70px;
   }
 }
 
@@ -292,7 +306,7 @@
   }
 
   .about-heading .section-eyebrow {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .about-heading h2 {
@@ -304,14 +318,18 @@
   }
 
   .about-description p {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .about-details {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 30px;
     margin-top: 55px;
     padding-top: 28px;
+  }
+
+  .about-detail-index {
+    margin-bottom: 12px;
   }
 
   .about-detail-label {
@@ -323,26 +341,30 @@
   }
 
   .gear-section {
-    margin-top: 70px;
-    padding-top: 38px;
+    margin-top: 75px;
+    padding-top: 40px;
   }
 
   .gear-heading {
-    margin-bottom: 35px;
+    margin-bottom: 38px;
+  }
+
+  .gear-heading h3 {
+    font-size: 42px;
   }
 
   .gear-camera,
   .gear-lens {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 14px;
   }
 
   .gear-camera h4 {
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .gear-lens {
-    gap: 8px;
+    gap: 9px;
   }
 
   .gear-lens-info h4 {
@@ -354,7 +376,17 @@
   }
 
   .about-signature {
-    margin-top: 55px;
-    font-size: 20px;
+    margin-top: 60px;
+    font-size: 21px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section * {
+    scroll-behavior: auto;
   }
 }

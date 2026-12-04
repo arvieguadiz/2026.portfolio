@@ -21,6 +21,24 @@ const lenses = [
   },
 ];
 
+const photographyDetails = [
+  {
+    label: 'MY CAMERA',
+    title: 'Sony α6400',
+    description: 'APS-C mirrorless camera',
+  },
+  {
+    label: 'FAVORITE SUBJECTS',
+    title: 'Nature, Streets & Architecture',
+    description: 'Exploring places, people, and everyday moments',
+  },
+  {
+    label: 'MY APPROACH',
+    title: 'Finding beauty in the ordinary',
+    description: 'Observing details and capturing natural perspectives',
+  },
+];
+
 function About() {
   return (
     <section className="about-section" id="about">
@@ -56,23 +74,17 @@ function About() {
       </div>
 
       <div className="about-details">
-        <div className="about-detail">
-          <span className="about-detail-label">MY CAMERA</span>
-          <h3>Sony α6400</h3>
-          <p>APS-C mirrorless camera</p>
-        </div>
+        {photographyDetails.map((detail, index) => (
+          <div className="about-detail" key={detail.label}>
+            <span className="about-detail-index">
+              {String(index + 1).padStart(2, '0')}
+            </span>
 
-        <div className="about-detail">
-          <span className="about-detail-label">FAVORITE SUBJECTS</span>
-          <h3>Nature, Streets & Architecture</h3>
-          <p>Exploring places, people, and everyday moments</p>
-        </div>
-
-        <div className="about-detail">
-          <span className="about-detail-label">MY APPROACH</span>
-          <h3>Finding beauty in the ordinary</h3>
-          <p>Observing details and capturing natural perspectives</p>
-        </div>
+            <span className="about-detail-label">{detail.label}</span>
+            <h3>{detail.title}</h3>
+            <p>{detail.description}</p>
+          </div>
+        ))}
       </div>
 
       <div className="gear-section">
@@ -92,7 +104,8 @@ function About() {
 
         <div className="gear-camera">
           <span className="gear-number">01 / CAMERA</span>
-          <div>
+
+          <div className="gear-camera-info">
             <h4>Sony α6400</h4>
             <p>APS-C Mirrorless Camera · E-mount</p>
           </div>
