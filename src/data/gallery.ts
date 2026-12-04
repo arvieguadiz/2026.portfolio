@@ -1,3 +1,10 @@
+export type PhotographSettings = {
+  iso?: number;
+  aperture?: string;
+  shutterSpeed?: string;
+  focalLength?: string;
+};
+
 export type GalleryItem = {
   id: number;
   title: string;
@@ -15,13 +22,31 @@ export type GalleryItem = {
   lens?: string;
 
   // Exposure settings
-  settings?: {
-    iso?: number;
-    aperture?: string;
-    shutterSpeed?: string;
-    focalLength?: string;
-  };
+  settings?: PhotographSettings;
 };
+
+// Default camera used for personal photographs
+export const defaultCamera = 'Sony α6400';
+
+// Your available camera lenses
+export const cameraLenses = [
+  'Sigma 56mm f/1.4 DC DN Contemporary',
+  'Sony E PZ 18–105mm f/4 G OSS',
+  'Sony E PZ 16–50mm f/3.5–5.6 OSS',
+] as const;
+
+// Format exposure settings consistently for display
+export function formatAperture(aperture: string): string {
+  return aperture.startsWith('f/') ? aperture : `f/${aperture}`;
+}
+
+export function formatShutterSpeed(shutterSpeed: string): string {
+  return shutterSpeed.endsWith('s') ? shutterSpeed : `${shutterSpeed}s`;
+}
+
+export function formatFocalLength(focalLength: string): string {
+  return focalLength.endsWith('mm') ? focalLength : `${focalLength}mm`;
+}
 
 const gallery: GalleryItem[] = [
   {
@@ -89,6 +114,25 @@ const gallery: GalleryItem[] = [
     size: 'small',
     description:
       'Looking closer at the little details that make even the simplest moments beautiful.',
+  },
+  {
+    id: 7,
+    title: 'A Quiet Afternoon',
+    category: 'Nature',
+    location: 'Pangasinan, Philippines',
+    image:
+      'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85',
+    size: 'large',
+    description: 'A peaceful afternoon captured in natural light.',
+    dateTaken: 'December 2026',
+    camera: defaultCamera,
+    lens: cameraLenses[0],
+    settings: {
+      iso: 100,
+      aperture: '1.4',
+      shutterSpeed: '1/250',
+      focalLength: '56',
+    },
   },
 ];
 
