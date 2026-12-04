@@ -42,6 +42,8 @@ function Gallery() {
           item.category.toLowerCase().includes(activeFilter.toLowerCase()),
         );
 
+  const filteredGalleryLength = filteredGallery.length;
+
   const selectedPhoto =
     selectedIndex !== null ? filteredGallery[selectedIndex] : null;
 
@@ -53,17 +55,19 @@ function Gallery() {
 
   const showPrevious = useCallback(() => {
     setSelectedIndex((current) =>
-      current === null
+      current === null || filteredGalleryLength === 0
         ? null
-        : (current - 1 + filteredGallery.length) % filteredGallery.length,
+        : (current - 1 + filteredGalleryLength) % filteredGalleryLength,
     );
-  }, [filteredGallery.length]);
+  }, [filteredGalleryLength]);
 
   const showNext = useCallback(() => {
     setSelectedIndex((current) =>
-      current === null ? null : (current + 1) % filteredGallery.length,
+      current === null || filteredGalleryLength === 0
+        ? null
+        : (current + 1) % filteredGalleryLength,
     );
-  }, [filteredGallery.length]);
+  }, [filteredGalleryLength]);
 
   // Manage focus, keyboard navigation, and background scrolling.
   useEffect(() => {
@@ -268,7 +272,7 @@ function Gallery() {
 
                 <span className="lightbox-counter">
                   {String(selectedIndex + 1).padStart(2, '0')} /{' '}
-                  {String(filteredGallery.length).padStart(2, '0')}
+                  {String(filteredGalleryLength).padStart(2, '0')}
                 </span>
               </div>
             </div>

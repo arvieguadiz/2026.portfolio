@@ -4,12 +4,14 @@
 
 .hero {
   position: relative;
-  min-height: 680px;
-  height: calc(100vh - 88px);
-  max-height: 900px;
-  overflow: hidden;
+  isolation: isolate;
   display: flex;
   align-items: center;
+  min-height: 680px;
+  height: calc(100vh - 88px);
+  height: calc(100svh - 88px);
+  max-height: 900px;
+  overflow: hidden;
   padding: 0 12%;
   color: #fff;
   background: #343a35;
@@ -18,17 +20,29 @@
 .hero-image {
   position: absolute;
   inset: 0;
+  z-index: -2;
   background-image:
     linear-gradient(
       90deg,
-      rgba(20, 24, 21, 0.65) 0%,
-      rgba(20, 24, 21, 0.3) 55%,
-      rgba(20, 24, 21, 0.08) 100%
+      rgba(20, 24, 21, 0.72) 0%,
+      rgba(20, 24, 21, 0.42) 52%,
+      rgba(20, 24, 21, 0.12) 100%
     ),
+    linear-gradient(0deg, rgba(20, 24, 21, 0.35) 0%, transparent 35%),
     url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85');
   background-position: center;
   background-size: cover;
-  transform: scale(1.01);
+  transform: scale(1.06);
+  animation: hero-image-reveal 18s ease-out forwards;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  content: '';
+  pointer-events: none;
 }
 
 .hero-content {
@@ -40,9 +54,10 @@
 
 .hero-eyebrow {
   margin: 0 0 30px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
+  animation: hero-text-reveal 0.9s 0.15s both;
 }
 
 .hero h1 {
@@ -50,8 +65,9 @@
   font-family: var(--font-heading);
   font-size: clamp(76px, 10vw, 132px);
   font-weight: 400;
-  line-height: 0.78;
+  line-height: 0.82;
   letter-spacing: -0.055em;
+  animation: hero-text-reveal 1s 0.3s both;
 }
 
 .hero h1 span {
@@ -64,6 +80,7 @@
   font-size: clamp(26px, 3vw, 38px);
   font-style: italic;
   font-weight: 400;
+  animation: hero-text-reveal 1s 0.45s both;
 }
 
 .hero-link {
@@ -73,19 +90,37 @@
   margin-top: 52px;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.65);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  transition: gap 0.25s ease;
+  letter-spacing: 0.16em;
+  transition:
+    gap 0.3s ease,
+    border-color 0.3s ease;
+  animation: hero-text-reveal 1s 0.6s both;
 }
 
 .hero-link:hover {
   gap: 32px;
+  border-color: #c6ad8e;
+}
+
+.hero-link:focus-visible {
+  outline: 2px solid #c6ad8e;
+  outline-offset: 8px;
 }
 
 .hero-link-arrow {
   font-size: 18px;
+  transition: transform 0.3s ease;
 }
+
+.hero-link:hover .hero-link-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   HERO DETAILS
+======================================== */
 
 .hero-bottom {
   position: absolute;
@@ -96,9 +131,10 @@
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 10px;
-  letter-spacing: 0.13em;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  animation: hero-fade-in 1s 0.9s both;
 }
 
 .hero-index {
@@ -106,10 +142,47 @@
   z-index: 1;
   top: 50%;
   right: 7%;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 11px;
-  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  letter-spacing: 0.18em;
   writing-mode: vertical-rl;
+  animation: hero-fade-in 1s 1s both;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes hero-image-reveal {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ========================================
@@ -122,6 +195,10 @@
     height: calc(100svh - 82px);
     max-height: 850px;
     padding: 0 8%;
+  }
+
+  .hero-image {
+    background-position: 58% center;
   }
 
   .hero-content {
@@ -149,23 +226,63 @@
 ======================================== */
 
 @media (max-width: 420px) {
+  .hero {
+    min-height: 620px;
+    padding: 0 7%;
+  }
+
   .hero h1 {
-    font-size: 72px;
+    font-size: clamp(64px, 17vw, 72px);
   }
 
   .hero-eyebrow {
+    margin-bottom: 25px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-tagline {
+    margin-top: 28px;
+    font-size: 26px;
+  }
+
+  .hero-link {
+    margin-top: 42px;
     font-size: 10px;
   }
 
   .hero-bottom {
-    font-size: 9px;
+    right: 7%;
+    left: 7%;
+    font-size: 8px;
+    letter-spacing: 0.12em;
   }
 
   .hero-index {
-    font-size: 10px;
+    right: 4%;
+    font-size: 9px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-eyebrow,
+  .hero h1,
+  .hero-tagline,
+  .hero-link,
+  .hero-bottom,
+  .hero-index {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 
-  .hero-link {
-    font-size: 11px;
+  .hero-link,
+  .hero-link-arrow {
+    transition: none;
   }
 }
