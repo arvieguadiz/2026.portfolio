@@ -221,7 +221,7 @@ function Gallery() {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Photograph viewer"
+          aria-label={`Photograph details: ${selectedPhoto.title}`}
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               closeLightbox();
@@ -248,26 +248,110 @@ function Gallery() {
           </button>
 
           <div className="lightbox-content">
-            <img
-              className="lightbox-image"
-              src={selectedPhoto.image}
-              alt={selectedPhoto.title}
-              decoding="async"
-              onError={handleImageError}
-            />
-
-            <div className="lightbox-caption">
-              <div>
-                <p>{selectedPhoto.category}</p>
-                <h2>{selectedPhoto.title}</h2>
-                <span>{selectedPhoto.location}</span>
+            <div className="lightbox-visual">
+              <div className="lightbox-image-wrapper">
+                <img
+                  className="lightbox-image"
+                  src={selectedPhoto.image}
+                  alt={selectedPhoto.title}
+                  decoding="async"
+                  onError={handleImageError}
+                />
               </div>
 
-              <span className="lightbox-counter">
-                {String(selectedIndex + 1).padStart(2, '0')} /{' '}
-                {String(filteredGallery.length).padStart(2, '0')}
-              </span>
+              <div className="lightbox-caption">
+                <div>
+                  <p>{selectedPhoto.category}</p>
+                  <h2>{selectedPhoto.title}</h2>
+                  <span>{selectedPhoto.location}</span>
+                </div>
+
+                <span className="lightbox-counter">
+                  {String(selectedIndex + 1).padStart(2, '0')} /{' '}
+                  {String(filteredGallery.length).padStart(2, '0')}
+                </span>
+              </div>
             </div>
+
+            {(selectedPhoto.description ||
+              selectedPhoto.dateTaken ||
+              selectedPhoto.camera ||
+              selectedPhoto.lens ||
+              selectedPhoto.settings) && (
+              <aside
+                className="lightbox-details"
+                aria-label="Photograph information"
+              >
+                {selectedPhoto.description && (
+                  <div className="lightbox-story">
+                    <p className="lightbox-details-label">THE STORY</p>
+                    <p className="lightbox-description">
+                      {selectedPhoto.description}
+                    </p>
+                  </div>
+                )}
+
+                {(selectedPhoto.dateTaken ||
+                  selectedPhoto.camera ||
+                  selectedPhoto.lens ||
+                  selectedPhoto.settings) && (
+                  <div className="lightbox-technical">
+                    <p className="lightbox-details-label">PHOTOGRAPH DETAILS</p>
+
+                    <div className="lightbox-metadata">
+                      {selectedPhoto.dateTaken && (
+                        <div className="lightbox-metadata-item">
+                          <span>DATE TAKEN</span>
+                          <p>{selectedPhoto.dateTaken}</p>
+                        </div>
+                      )}
+
+                      {selectedPhoto.camera && (
+                        <div className="lightbox-metadata-item">
+                          <span>CAMERA</span>
+                          <p>{selectedPhoto.camera}</p>
+                        </div>
+                      )}
+
+                      {selectedPhoto.lens && (
+                        <div className="lightbox-metadata-item">
+                          <span>LENS</span>
+                          <p>{selectedPhoto.lens}</p>
+                        </div>
+                      )}
+
+                      {selectedPhoto.settings?.iso !== undefined && (
+                        <div className="lightbox-metadata-item">
+                          <span>ISO</span>
+                          <p>{selectedPhoto.settings.iso}</p>
+                        </div>
+                      )}
+
+                      {selectedPhoto.settings?.aperture && (
+                        <div className="lightbox-metadata-item">
+                          <span>APERTURE</span>
+                          <p>f/{selectedPhoto.settings.aperture}</p>
+                        </div>
+                      )}
+
+                      {selectedPhoto.settings?.shutterSpeed && (
+                        <div className="lightbox-metadata-item">
+                          <span>SHUTTER SPEED</span>
+                          <p>{selectedPhoto.settings.shutterSpeed}</p>
+                        </div>
+                      )}
+
+                      {selectedPhoto.settings?.focalLength && (
+                        <div className="lightbox-metadata-item">
+                          <span>FOCAL LENGTH</span>
+                          <p>{selectedPhoto.settings.focalLength}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </aside>
+            )}
           </div>
 
           <button
