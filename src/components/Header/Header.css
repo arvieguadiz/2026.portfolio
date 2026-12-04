@@ -74,11 +74,17 @@
   letter-spacing: 0.14em;
 }
 
+/* Keyboard focus */
+
 .main-navigation a:focus-visible,
 .site-logo:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 5px;
   border-radius: 2px;
+}
+
+.main-navigation a:focus-visible::after {
+  transform: scaleX(0);
 }
 
 /* ========================================

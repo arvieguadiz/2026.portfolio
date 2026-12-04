@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type SyntheticEvent,
@@ -30,6 +31,8 @@ function handleImageError(event: SyntheticEvent<HTMLImageElement>) {
 function Gallery() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const dialogTitleId = useId();
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -100,21 +103,40 @@ function Gallery() {
       if (event.key === 'Tab') {
         const focusableElements =
           dialogRef.current?.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            'button, a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]',
           );
 
-        if (!focusableElements?.length) {
+        const visibleFocusableElements = Array.from(
+          focusableElements ?? [],
+        ).filter(
+          (element) =>
+            !element.hasAttribute('disabled') &&
+            element.tabIndex >= 0 &&
+            element.getClientRects().length > 0,
+        );
+
+        if (visibleFocusableElements.length === 0) {
           event.preventDefault();
+          dialogRef.current?.focus();
           return;
         }
 
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
+        const firstElement = visibleFocusableElements[0];
+        const lastElement =
+          visibleFocusableElements[visibleFocusableElements.length - 1];
 
-        if (event.shiftKey && document.activeElement === firstElement) {
+        const activeElement = document.activeElement;
+        const focusIsInside = visibleFocusableElements.includes(
+          activeElement as HTMLElement,
+        );
+
+        if (!focusIsInside) {
+          event.preventDefault();
+          (event.shiftKey ? lastElement : firstElement).focus();
+        } else if (event.shiftKey && activeElement === firstElement) {
           event.preventDefault();
           lastElement.focus();
-        } else if (!event.shiftKey && document.activeElement === lastElement) {
+        } else if (!event.shiftKey && activeElement === lastElement) {
           event.preventDefault();
           firstElement.focus();
         }
@@ -148,7 +170,11 @@ function Gallery() {
         </p>
       </div>
 
-      <div className="gallery-filters" aria-label="Filter photographs">
+      <div
+        className="gallery-filters"
+        role="group"
+        aria-label="Filter photographs by category"
+      >
         {filters.map((filter) => {
           const count =
             filter === 'All'
@@ -225,7 +251,8 @@ function Gallery() {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`Photograph details: ${selectedPhoto.title}`}
+          aria-labelledby={dialogTitleId}
+          tabIndex={-1}
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               closeLightbox();
@@ -266,7 +293,7 @@ function Gallery() {
               <div className="lightbox-caption">
                 <div>
                   <p>{selectedPhoto.category}</p>
-                  <h2>{selectedPhoto.title}</h2>
+                  <h2 id={dialogTitleId}>{selectedPhoto.title}</h2>
                   <span>{selectedPhoto.location}</span>
                 </div>
 

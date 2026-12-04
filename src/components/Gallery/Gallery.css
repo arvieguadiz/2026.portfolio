@@ -94,6 +94,7 @@
 .gallery-filter:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--color-background);
 }
 
 /* ========================================
@@ -501,6 +502,7 @@
 .lightbox-navigation:focus-visible {
   outline: 2px solid #a18b70;
   outline-offset: 4px;
+  box-shadow: 0 0 0 2px rgba(18, 18, 17, 0.97);
 }
 
 .lightbox-close {
