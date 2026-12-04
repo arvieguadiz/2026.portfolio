@@ -51,7 +51,7 @@ function Header() {
         aria-label="Through My Lens - Home"
         onClick={handleHomeClick}
       >
-        Through My Lens<span>.</span>
+        <img src="/images/logo.svg" alt="" />
       </a>
 
       <nav className="main-navigation" aria-label="Main navigation">

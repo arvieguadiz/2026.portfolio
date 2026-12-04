@@ -18,15 +18,18 @@
 }
 
 .site-logo {
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
-  font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  flex-shrink: 0;
+  line-height: 0;
 }
 
-.site-logo span {
-  color: var(--color-accent);
+.site-logo img {
+  display: block;
+  width: 135px;
+  height: 58px;
+  object-fit: contain;
 }
 
 .main-navigation {
@@ -74,8 +77,7 @@
   letter-spacing: 0.14em;
 }
 
-/* Keyboard focus */
-
+/* KEYBOARD FOCUS */
 .main-navigation a:focus-visible,
 .site-logo:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -87,22 +89,20 @@
   transform: scaleX(0);
 }
 
-/* ========================================
-   TABLET RESPONSIVE
-======================================== */
-
+/* TABLET */
 @media (max-width: 768px) {
   .site-header {
     display: flex;
     min-height: 82px;
-    padding: 18px 6%;
+    padding: 12px 6%;
     flex-wrap: wrap;
     justify-content: space-between;
     row-gap: 16px;
   }
 
-  .site-logo {
-    font-size: 26px;
+  .site-logo img {
+    width: 112px;
+    height: 48px;
   }
 
   .header-caption {
@@ -118,10 +118,7 @@
   }
 }
 
-/* ========================================
-   MOBILE RESPONSIVE
-======================================== */
-
+/* MOBILE */
 @media (max-width: 420px) {
   .main-navigation {
     width: 100%;
@@ -134,10 +131,7 @@
   }
 }
 
-/* ========================================
-   REDUCED MOTION
-======================================== */
-
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   .main-navigation a,
   .main-navigation a::after {
